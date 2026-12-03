@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Allenatore AI: programmi di allenamento su misura, esercizi in 3D e seduta guidata. Presto anche nutrizione e riabilitazione.">
+<title>Allenatore AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, presentata a un preparatore atletico: chiara, sobria, concreta
+   IDEA la scheda di un programma: oggi, domani, poi le aree che si aggiungono
+   PICTURE i telefoni con le schermate vere; poi tre cerchi che si sovrappongono (allenamento, nutrizione, riabilitazione)
+   COLOUR i colori dell'app: viola #6c5cff dominante, corallo #ff5d73 accento, verde #18b989 per la nutrizione, azzurro per la riabilitazione
+   TYPE Outfit 600 per i titoli, Inter per il testo
+   LAYOUT 4 bande come 4 slide; laptop: titolo a sinistra e telefoni a destra; telefono: titolo, telefoni in riga scorrevole */
+:root{color-scheme:light dark;--bg:light-dark(#f5f4fb,#0f0e1d);--card:light-dark(#ffffff,#1a1930);--ink:light-dark(#17162b,#eeedf9);--muto:light-dark(#55536f,#aeacc8);--linea:light-dark(rgba(23,22,43,.1),rgba(255,255,255,.12));--vio:#6c5cff;--vio-scuro:light-dark(#3f2fd9,#9d92ff);--cor:#ff5d73;--verde:#18b989;--azz:#2f9be8;--fondo-vio:light-dark(#6c5cff,#2a2366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,60px);font-weight:700}
+h2{font-size:clamp(30px,4vw,44px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.num{font:600 14px Inter,sans-serif;color:var(--vio-scuro);margin-bottom:10px}
+.lead{font-size:18px;color:var(--muto);max-width:56ch;margin-top:16px}
+/* banda 1 */
+.uno{background:var(--fondo-vio);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(36px,5vw,72px))}
+.uno .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.uno .lead{color:rgba(255,255,255,.86)}
+.uno .num{color:rgba(255,255,255,.75)}
+.cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:18px;margin-top:28px}
+.cifre b{display:block;font:700 34px/1 Outfit,sans-serif;white-space:nowrap}
+.cifre span{font-size:14px;color:rgba(255,255,255,.82)}
+.tel{display:flex;gap:16px;justify-content:center;align-items:flex-end}
+.tel figure{margin:0;flex:1 1 0;max-width:230px}
+.tel figure:nth-child(2){transform:translateY(-18px)}
+.schermo{border-radius:26px;overflow:hidden;border:6px solid #17162b;background:#17162b;box-shadow:0 18px 40px rgba(10,6,60,.35);aspect-ratio:390/844}
+.schermo img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+figcaption{font-size:14px;text-align:center;margin-top:10px}
+/* banda 2 */
+.passi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:36px}
+.passo .schermo{border-color:#2b2945;box-shadow:0 10px 26px rgba(60,40,160,.14)}
+.passo h3{margin-top:16px}
+.passo p{color:var(--muto);margin-top:6px;font-size:15px}
+.passo .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--vio);color:#fff;font:600 14px Inter;margin-right:8px;vertical-align:2px}
+.anche{margin-top:30px;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--linea);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:15px}
+.anche b{display:block;font-weight:600}
+.anche span{color:var(--muto)}
+/* banda 3 */
+.tre{background:var(--card);border-block:1px solid var(--linea)}
+.tre .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px;align-items:center}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.aree{display:grid;gap:18px;margin-top:24px}
+.area{padding-left:16px;border-left:4px solid var(--c)}
+.area p{color:var(--muto);font-size:15px;margin-top:4px}
+.stato{font-size:13px;font-weight:600;color:var(--c);margin-left:6px;white-space:nowrap}
+.pro{margin-top:24px;font-size:15px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--vio) 10%,transparent)}
+/* banda 4 */
+.piani{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:22px;margin-top:32px;align-items:stretch}
+.base{background:var(--fondo-vio);color:#fff;border-radius:20px;padding:24px}
+.base ul{margin:14px 0 0;padding-left:20px;display:grid;gap:6px}
+.base .et{font-size:14px;color:rgba(255,255,255,.8)}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:14px}
+.sport{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.sport svg{width:34px;height:34px}
+.sport p{font-size:14px;color:var(--muto)}
+.piede{font-size:14px;color:var(--muto);margin-top:28px}
+@media(max-width:900px){.uno .in,.tre .in{grid-template-columns:minmax(0,1fr)}.passi{grid-template-columns:repeat(2,minmax(0,1fr))}.piani{grid-template-columns:minmax(0,1fr)}.anche{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tel{justify-content:flex-start;overflow-x:auto;padding-bottom:6px}.tel figure{flex:0 0 46%}.tel figure:nth-child(2){transform:none}.fig{min-height:360px}.passi{gap:16px}}
+</style>
+</head>
+<body>
+
+<section class="band uno">
+  <div class="in">
+    <div>
+      <div class="num">Progetto in sviluppo</div>
+      <h1>Allenatore AI</h1>
+      <p class="lead">Un'app per telefono che crea programmi di allenamento su misura, mostra ogni esercizio in 3D con l'esecuzione corretta e guida la seduta dall'inizio alla fine.</p>
+      <div class="cifre">
+        <div><b>166</b><span>esercizi animati e controllati</span></div>
+        <div><b>3D</b><span>corpo umano visto da ogni lato</span></div>
+        <div><b>0</b><span>dati fuori dal telefono</span></div>
+      </div>
+    </div>
+    <div class="tel">
+      <figure><div class="schermo"><img src="foto/oggi.png" alt="Schermata Oggi con l'allenamento del giorno"></div><figcaption>Oggi</figcaption></figure>
+      <figure><div class="schermo"><img src="foto/esercizio_squat.png" alt="Scheda dello squat con il corpo 3D"></div><figcaption>Esercizio in 3D</figcaption></figure>
+      <figure><div class="schermo"><img src="foto/seduta_1_0.png" alt="Seduta guidata con timer"></div><figcaption>Seduta guidata</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="num">Cosa fa oggi</div>
+    <h2>Dal questionario alla seduta, in quattro passi</h2>
+    <div class="passi">
+      <div class="passo"><div class="schermo"><img src="foto/nuovo.png" alt="Domande per creare il programma"></div><h3><span class="n">1</span>Domande</h3><p>Obiettivi con priorità, giorni, livello, attrezzi, infortuni. Risposte da toccare, niente da scrivere.</p></div>
+      <div class="passo"><div class="schermo"><img src="foto/programma.png" alt="Programma settimanale"></div><h3><span class="n">2</span>Programma</h3><p>Forza o cardio, a corpo libero o con attrezzi, ogni muscolo: anche collo, polsi e caviglie. Serie, ripetizioni, recuperi, RIR e progressione.</p></div>
+      <div class="passo"><div class="schermo"><img src="foto/esercizi.png" alt="Catalogo degli esercizi"></div><h3><span class="n">3</span>Esecuzione</h3><p>166 esercizi da cercare per muscolo o attrezzo. Ognuno ha un'animazione 3D realistica, controllata movimento per movimento, da guardare da ogni lato.</p></div>
+      <div class="passo"><div class="schermo"><img src="foto/progressi.png" alt="Progressi"></div><h3><span class="n">4</span>Seduta e progressi</h3><p>Timer e recuperi con suono e vibrazione senza fermare la musica. Ogni serie finisce nel registro.</p></div>
+    </div>
+    <div class="anche">
+      <div><b>Allenatore in chat</b><span>Domande sul programma; può cambiarlo, ad esempio sostituire un esercizio.</span></div>
+      <div><b>Esercizi nuovi</b><span>Si aggiungono dal telefono: l'animazione 3D la propone un sistema sul PC.</span></div>
+      <div><b>Privacy</b><span>Profilo, programmi e sedute restano solo sul telefono.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tre">
+  <div class="in">
+    <div class="fig" id="cerchi" role="img" aria-label="Tre aree che si sovrappongono: allenamento, nutrizione, riabilitazione, con un solo piano al centro"></div>
+    <div>
+      <div class="num">Cosa arriverà</div>
+      <h2>Allenamento, dieta e recupero in un solo piano</h2>
+      <div class="aree">
+        <div class="area" style="--c:var(--vio)"><h3>Allenamento <span class="stato">c'è già</span></h3><p>Il cuore dell'app: programmi, esercizi in 3D, sedute guidate.</p></div>
+        <div class="area" style="--c:var(--verde)"><h3>Nutrizione <span class="stato">in arrivo</span></h3><p>Programmi alimentari e un assistente per pasti più sani, in linea con l'allenamento. I due piani si possono collegare: la dieta segue i giorni di carico e di riposo.</p></div>
+        <div class="area" style="--c:var(--azz)"><h3>Riabilitazione <span class="stato">in arrivo</span></h3><p>Allenamenti terapeutici per chi riprende dopo un infortunio o con l'avanzare dell'età. Segue la persona passo dopo passo, unendo esercizi e alimentazione.</p></div>
+      </div>
+      <p class="pro">Queste aree verranno sviluppate nel dettaglio più avanti, con un professionista che verifichi la correttezza dei programmi e dei consigli dell'AI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="num">Come crescerà</div>
+    <h2>Una base per tutti, specializzazioni da aggiungere</h2>
+    <div class="piani">
+      <div class="base">
+        <div class="et">Funzioni base</div>
+        <h3 style="font-size:26px;margin-top:4px">Allenatore AI</h3>
+        <ul><li>Programmi su misura</li><li>Esercizi in 3D</li><li>Seduta guidata e registro</li><li>Allenatore in chat</li></ul>
+      </div>
+      <div class="extra" id="sport"></div>
+    </div>
+    <p class="piede">Le specializzazioni si aggiungono con un abbonamento. Prezzi e contenuti sono ancora da definire.</p>
+  </div>
+</section>
+
+<script>
+{
+const sport=[
+  ['Fitness','Sala pesi, ipertrofia, ricomposizione corporea.','M6 12h12M4 9v6M8 7v10M16 7v10M20 9v6'],
+  ['Pilates','Controllo, core, postura, a corpo libero o con piccoli attrezzi.','M4 18h16M7 18c2-5 8-5 10 0M12 6a2 2 0 1 0 0 .1'],
+  ['Yoga','Sequenze, mobilità e respirazione.','M12 5a2 2 0 1 0 0 .1M12 9v5M6 11l6 3 6-3M8 20l4-6 4 6'],
+  ['CrossFit','WOD, metcon, sollevamenti olimpici.','M5 12h14M8 8v8M16 8v8M3 10v4M21 10v4'],
+  ['Altri sport','Corsa, calcio, tennis, nuoto e altri: preparazione specifica.','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18']
+];
+document.getElementById('sport').innerHTML=sport.map(([t,d,p])=>`<div class="sport"><svg viewBox="0 0 24 24" fill="none" stroke="var(--vio)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const box=document.getElementById('cerchi');
+const disegna=()=>{
+  const W=box.clientWidth,H=box.clientHeight;
+  const r=Math.min(W*0.3,H*0.3),cx=W/2,cy=H/2+r*0.08,d=r*0.62;
+  const c=[
+    {x:cx,y:cy-d,col:'var(--vio)',t:'Allenamento',lx:cx,ly:cy-d-r*0.45},
+    {x:cx-d*0.87,y:cy+d*0.5,col:'var(--verde)',t:'Nutrizione',lx:cx-d*0.87-r*0.4,ly:cy+d*0.5+r*0.5},
+    {x:cx+d*0.87,y:cy+d*0.5,col:'var(--azz)',t:'Riabilitazione',lx:cx+d*0.87+r*0.4,ly:cy+d*0.5+r*0.5}
+  ];
+  const fs=W<420?14:16;
+  let s=c.map(k=>`<circle cx="${k.x}" cy="${k.y}" r="${r}" fill="${k.col}" fill-opacity=".16" stroke="${k.col}" stroke-width="2"/>`).join('');
+  s+=c.map(k=>`<text x="${k.lx}" y="${k.ly}" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="600" font-size="${fs+3}" fill="var(--ink)">${k.t}</text>`).join('');
+  const nota=(x,y,a,b)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs-2}" fill="var(--muto)"><tspan x="${x}">${a}</tspan><tspan x="${x}" dy="1.25em">${b}</tspan></text>`;
+  s+=nota(cx-d*0.62,cy-d*0.2,'pasti in linea','con il carico');
+  s+=nota(cx+d*0.62,cy-d*0.2,'esercizi','terapeutici');
+  s+=nota(cx,cy+d*0.95,'recupero','e benessere');
+  s+=`<circle cx="${cx}" cy="${cy+d*0.05}" r="${r*0.3}" fill="var(--card)" stroke="var(--cor)" stroke-width="2.5"/>`;
+  s+=`<text x="${cx}" y="${cy+d*0.05}" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="600" font-size="${fs}" fill="var(--ink)"><tspan x="${cx}" dy="-.2em">un solo</tspan><tspan x="${cx}" dy="1.15em">piano</tspan></text>`;
+  box.innerHTML=`<svg width="${W}" height="${H}" style="overflow:visible">${s}</svg>`;
+};
+const osserva=new ResizeObserver(disegna);
+osserva.observe(box);
+}
+</script>
+</body>
+</html>
